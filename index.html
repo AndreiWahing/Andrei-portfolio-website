@@ -3,113 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Portfolio</title>
-    <link rel = "icon" type = "image/png" href = "images/favicon.png?v=2">
-    <link rel = "stylesheet" href = "style.css">
+    <title>Andrei Wahing | Aspiring Software Engineer</title>
+    <meta name="description" content="Portfolio of Andrei Wahing, a Computer Science student at the University of the Philippines - Cebu and aspiring software engineer.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Andrei Wahing | Aspiring Software Engineer">
+    <meta property="og:description" content="Computer Science student at the University of the Philippines - Cebu. See my skills, education, and projects.">
+    <link rel="icon" type="image/png" href="images/favicon.png?v=3">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <nav class = "nav-bar">
-        <a href = "#" class = "logo">Andrei Wahing</a>
-        <ul class = "nav-links">
-            <li><a href = "#about">About</a></li>
-            <li><a href = "#skills">Skills</a></li>
-            <li><a href = "#education">Education</a></li>
-            <li><a href = "#projects">Projects</a></li>
-            <li><a href = "#contacts">Contacts</a></li>
+    <nav class="nav-bar">
+        <a href="#" class="logo">Andrei Wahing</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contacts">Contacts</a></li>
         </ul>
     </nav>
 
     <main>
-        <section class = "hero">
-            <div class = "hero-text">
-            <h1>Kumusta, I am Andrei!</h1>
-            <h2>Aspiring Software Engineer | 3rd-Year CS Major</h2>
-            <p>I am currently studying in the University of the Philippines - Cebu</p>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Kumusta, I am Andrei!</h1>
+                <h2>Aspiring Software Engineer | 3rd-Year CS Major</h2>
+                <p>I am currently studying at the University of the Philippines - Cebu</p>
             </div>
 
-            <img src="images/Profile.jpg" alt="Picture of Andrei" id = "profile">
+            <img src="images/Profile.jpg" alt="Picture of Andrei" id="profile" width="300" height="300">
         </section>
 
-        <section class = "about" id = "about">
-            <div class="about-heading">
+        <section class="section section-light about" id="about">
+            <div class="section-heading">
                 <h2>About me</h2>
                 <p>A little about who I am</p>
             </div>
 
-            <div class="about-content">
-                <div class = "past">
-                <h2>Past</h2>
-                <p>Talks about the past</p>
+            <div class="card-list">
+                <!-- TODO: write about your past, then remove these comment marks
+                <div class="card">
+                    <h3>Past</h3>
+                    <p>How did you get into programming?</p>
+                </div>
+                -->
+
+                <div class="card">
+                    <h3>Present</h3>
+                    <p>I'm a Computer Science student at UP Cebu. I built this website to learn front-end development.</p>
                 </div>
 
-                <div class = "present">
-                <h2>Present</h2>
-                <p>Talks about the present</p>
-                </div>
-
-                <div class = "future">
-                <h2>Future</h2>
-                <p>Talks about the future</p>
+                <div class="card">
+                    <h3>Future</h3>
+                    <p>I want to become a software engineer, and I plan to keep improving this website as I learn more.</p>
                 </div>
             </div>
         </section>
 
-        <section class = "skills" id = "skills">
-            <h2>Skills</h2>
+        <section class="section section-dark skills" id="skills">
+            <div class="section-heading">
+                <h2>Skills</h2>
+            </div>
 
-            <div class = "skill-list">
-                <div>
+            <div class="card-list">
+                <div class="card">
                     <h3>Programming Languages</h3>
                     <p>C, C++, C#, Python</p>
                 </div>
 
-                <div>
+                <div class="card">
                     <h3>Web Development</h3>
                     <p>HTML, CSS, JavaScript</p>
                 </div>
 
-                <div>
+                <div class="card">
                     <h3>Tools</h3>
                     <p>Git, GitHub, VS Code</p>
                 </div>
             </div>
         </section>
 
-        <section class = "education" id = "education">
-            
-            <div class="education-heading">
+        <section class="section section-light education" id="education">
+            <div class="section-heading">
                 <h2>Education</h2>
                 <p>My academic background</p>
             </div>
 
             <div class="education-list">
-
-                <div class="education-item">
+                <div class="card">
                     <h3>2022 - Present</h3>
                     <h4>Bachelor of Science in Computer Science</h4>
                     <p>University of the Philippines - Cebu</p>
                     <p>Currently pursuing a degree in Computer Science.</p>
                 </div>
 
-                <div class="education-item">
+                <!-- TODO: fill in your senior high school, then remove these comment marks
+                <div class="card">
                     <h3>Previous Education</h3>
                     <h4>Senior High School</h4>
                     <p>Your School Name</p>
                     <p>Relevant subjects and achievements.</p>
                 </div>
+                -->
+            </div>
         </section>
 
-        <section class="projects" id="projects">
-
-            <div class="projects-heading">
+        <section class="section section-dark projects" id="projects">
+            <div class="section-heading">
                 <h2>Projects</h2>
                 <p>Some of the things I've built and worked on.</p>
             </div>
 
-            <div class="project-list">
-
-                <div class="project-card">
+            <div class="card-list">
+                <div class="card">
                     <h3>Personal Portfolio Website</h3>
                     <p>
                         A personal website created to showcase my skills,
@@ -120,17 +127,17 @@
                         <span>HTML</span>
                         <span>CSS</span>
                         <span>Git</span>
-                        <span>Javacript</span>
                     </div>
 
-                    <a href="https://github.com/AndreiWahing/Andrei-portfolio-website" target="_blank">View Project</a>
+                    <a href="https://github.com/AndreiWahing/Andrei-portfolio-website" target="_blank" rel="noopener">View Project</a>
                 </div>
 
-                <div class="project-card">
-                    <h3>Project Two</h3>
+                <!-- TODO: copy this card for each real project, then remove these comment marks
+                <div class="card">
+                    <h3>Project Name</h3>
                     <p>
-                        A short description of what this project does
-                        and what I learned while creating it.
+                        What the project does and what I learned
+                        while creating it.
                     </p>
 
                     <div class="project-technologies">
@@ -138,42 +145,28 @@
                         <span>Git</span>
                     </div>
 
-                    <a href="#">View Project</a>
+                    <a href="https://github.com/AndreiWahing/your-repo" target="_blank" rel="noopener">View Project</a>
                 </div>
-
-                <div class="project-card">
-                    <h3>Project Three</h3>
-                    <p>
-                        A description of another project that demonstrates
-                        some of my programming skills.
-                    </p>
-
-                    <div class="project-technologies">
-                        <span>Python</span>
-                        <span>API</span>
-                    </div>
-
-                    <a href="#">View Project</a>
-                </div>
+                -->
             </div>
         </section>
 
-        <section class = "contacts" id = "contacts">
-            <div class="contacts-heading">
+        <section class="section section-light contacts" id="contacts">
+            <div class="section-heading">
                 <h2>Contacts</h2>
                 <p>Let's build something!</p>
             </div>
 
-            <div class = "contact-links">
-                <a href = "https://github.com/AndreiWahing" target = "_blank">
+            <div class="card-list">
+                <a class="card" href="https://github.com/AndreiWahing" target="_blank" rel="noopener">
                     <span class="contact-label">GitHub</span>
                     <span class="contact-sub">@AndreiWahing</span>
                 </a>
-                <a href = "https://www.linkedin.com/in/andrei-brent-wahing/" target = "_blank">
+                <a class="card" href="https://www.linkedin.com/in/andrei-brent-wahing/" target="_blank" rel="noopener">
                     <span class="contact-label">LinkedIn</span>
                     <span class="contact-sub">andrei-brent-wahing</span>
                 </a>
-                <a href ="mailto:atwahing@up.edu.ph">
+                <a class="card" href="mailto:atwahing@up.edu.ph">
                     <span class="contact-label">Email</span>
                     <span class="contact-sub">atwahing@up.edu.ph</span>
                 </a>
@@ -184,6 +177,5 @@
     <footer>
         <p>© 2026 Andrei Wahing. Made with HTML and CSS only</p>
     </footer>
-  
 </body>
 </html>
