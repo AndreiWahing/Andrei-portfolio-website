@@ -1,362 +1,769 @@
-@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap');
-
-/* ---------- Colors: change them here and the whole site updates ---------- */
+/* ---------- Theme: change colors and fonts here ---------- */
 :root {
-    --navy: #1E293B;
-    --navy-light: #293446;
-    --sky: #7DD3FC;
-    --text-light: whitesmoke;
-    --border: 3px solid grey;
+    /* The page dives from the sky down to the sand */
+    --sky: #CDEBFF;
+    --water-1: #A5E8E6;
+    --water-2: #74D3DF;
+    --water-3: #59B4DE;
+    --water-4: #1D5A94;
+    --sand: #FFE4B5;
+
+    --ink: #12355B;
+    --coral: #FF7F6B;
+    --coral-dark: #D9503E;
+    --mango: #FFC145;
+
+    --display: "Mochiy Pop One", "Arial Rounded MT Bold", "Arial", sans-serif;
+    --body: "Nunito", "Arial", sans-serif;
+
+    --nav-height: 76px;
+    --radius: 28px;
+
+    /* Keeps everything in one centered column, 1080px at most */
+    --side: max(24px, calc((100% - 1080px) / 2));
+
+    /* One wave, used for the top edge of every section */
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 15Q30-7 60 15T120 15V30H0z'/%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
     scroll-behavior: smooth;
-    /* Stops the fixed nav bar from covering section headings */
-    scroll-padding-top: 58px;
+    /* Stops the sticky nav bar from covering section headings */
+    scroll-padding-top: calc(var(--nav-height) - 8px);
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
-    font-family: "Arimo", sans-serif;
-    background-color: var(--navy);
-}
-
-a:focus-visible {
-    outline: 3px solid orange;
-    outline-offset: 3px;
-}
-
-/* ---------- Nav bar ---------- */
-.nav-bar {
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-family: var(--body);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink);
     background-color: var(--sky);
-    padding: 15px 30px;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 10;
 }
 
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 25px;
+h1, h2, h3, p, ul {
     margin: 0;
     padding: 0;
 }
 
-.nav-links a {
-    color: var(--navy);
-    text-decoration: none;
-    font-size: 20px;
+ul {
+    list-style: none;
 }
 
-.nav-links a:hover {
-    text-decoration: underline;
+img,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+h1, h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* ---------- Buttons and links ---------- */
+.button {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 99px;
+    background-color: var(--coral);
+    box-shadow: 0 5px 0 var(--coral-dark);
+    font-weight: 800;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.button:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: 8px;
+}
+
+/* The button squishes down when you press it */
+.button:hover {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 var(--coral-dark);
+}
+
+.button:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--coral-dark);
+}
+
+.text-link {
+    font-weight: 800;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--coral);
     text-underline-offset: 6px;
 }
 
+.text-link:hover {
+    text-decoration-color: var(--ink);
+}
+
+/* ---------- Nav bar ---------- */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    padding: 0 var(--side);
+    background-color: var(--sky);
+}
+
 .logo {
-    font-weight: bold;
-    font-size: 25px;
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 1.25rem;
     text-decoration: none;
-    color: var(--navy);
+}
+
+.nav-links {
+    display: flex;
+    gap: 4px;
+    margin-right: -16px;
+}
+
+.nav-links a {
+    display: block;
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+/* script.js marks the section you are looking at */
+.nav-links a:hover,
+.nav-links a[aria-current] {
+    background-color: white;
+}
+
+.menu-button {
+    display: none;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 99px;
+    background-color: white;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
 }
 
 /* ---------- Hero ---------- */
 .hero {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
     align-items: center;
-    justify-content: center;
-    gap: 80px;
-    min-height: 80vh;
-    padding: 120px 40px 80px;
+    padding: 24px var(--side) 84px;
+    overflow: hidden;
 }
 
 .hero-text {
-    color: white;
-    border-radius: 20px;
-    border: var(--border);
-    background-color: var(--navy-light);
-    padding: 30px;
+    position: relative;
+    z-index: 3;
+    padding-bottom: 130px;
 }
 
-#profile {
-    width: 300px;
-    height: 300px;
-    border-radius: 20px;
-    border: var(--border);
-    object-fit: cover;
+.hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.15;
 }
 
-/* ---------- Shared by every section ---------- */
-.section {
-    padding: 100px 120px;
+.hero-role {
+    max-width: 27em;
+    margin-top: 20px;
+    font-size: 1.25rem;
+    line-height: 1.5;
 }
 
-.section-light {
-    background-color: var(--sky);
-    color: var(--navy);
-}
-
-.section-dark {
-    background-color: var(--navy);
-    color: var(--text-light);
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-.section-heading h2 {
-    font-size: 40px;
-    margin: 0 0 10px;
-}
-
-.section-heading p {
-    font-size: 18px;
-    margin: 0;
-}
-
-.card-list {
+.hero-actions {
     display: flex;
-    justify-content: center;
-    gap: 40px;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+    margin-top: 32px;
 }
 
-.card {
-    box-sizing: border-box;
-    padding: 30px;
-    background-color: var(--navy-light);
-    color: white;
-    border: var(--border);
-    border-radius: 20px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+/* The photo floats in a striped life ring */
+.life-ring {
+    position: relative;
+    z-index: 2;
+    align-self: end;
+    justify-self: end;
+    width: min(100%, 460px);
+    margin-bottom: -28px;
+    aspect-ratio: 1;
+    padding: 46px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from -22.5deg, var(--coral) 0 45deg, white 0 90deg);
 }
 
-.card:hover {
-    transform: translateY(-8px);
-    border-color: var(--sky);
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 0;
 }
 
-.section-light .card:hover {
-    border-color: var(--navy);
+.sun {
+    position: absolute;
+    top: 0;
+    right: calc(50% - 610px);
+    width: 170px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--mango);
 }
 
-.card h3 {
-    color: var(--sky);
-    font-size: 24px;
-    margin: 0 0 15px;
+.cloud {
+    position: absolute;
+    width: 130px;
+    height: 38px;
+    border-radius: 99px;
+    background-color: white;
 }
 
-.card p {
-    font-size: 17px;
-    line-height: 1.6;
-    margin: 0;
+.cloud::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    bottom: 12px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: inherit;
 }
 
-/* ---------- About ---------- */
-.about .card {
-    flex: 1;
-    max-width: 420px;
-    text-align: center;
+.cloud-left {
+    top: 60px;
+    left: calc(50% + 0px);
 }
 
-/* ---------- Skills ---------- */
-.skills .card {
-    flex: 1;
-    min-width: 220px;
-    max-width: 300px;
-    text-align: center;
+.cloud-right {
+    top: 250px;
+    right: calc(50% - 680px);
+}
+
+.boat {
+    position: absolute;
+    z-index: 1;
+    left: calc(50% - 150px);
+    bottom: 70px;
+    width: 180px;
+}
+
+/* The wave in front of the boat and the life ring */
+.sea {
+    position: absolute;
+    z-index: 2;
+    left: -120px;
+    right: 0;
+    bottom: 0;
+    height: 104px;
+    background-color: var(--water-2);
+    -webkit-mask: var(--wave) 0 0 / 120px 30px repeat-x, linear-gradient(black, black) 0 29px / 100% 100% no-repeat;
+    mask: var(--wave) 0 0 / 120px 30px repeat-x, linear-gradient(black, black) 0 29px / 100% 100% no-repeat;
+}
+
+/* ---------- Sections: each one is deeper water ---------- */
+.section {
+    position: relative;
+    z-index: 3;
+    padding: 72px var(--side) 112px;
+    background-color: var(--water);
+}
+
+.section::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 30px;
+    margin-bottom: -1px;
+    background-color: var(--water);
+    -webkit-mask: var(--wave) 50% 0 / 120px 30px repeat-x;
+    mask: var(--wave) 50% 0 / 120px 30px repeat-x;
+}
+
+#about {
+    --water: var(--water-1);
+}
+
+#skills {
+    --water: var(--water-2);
+}
+
+#education {
+    --water: var(--water-3);
+}
+
+#projects {
+    --water: var(--water-4);
+}
+
+#contacts {
+    --water: var(--sand);
+}
+
+/* ---------- About: speech bubbles ---------- */
+.about-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px 28px;
+    margin-top: 32px;
+}
+
+.about-list > div {
+    position: relative;
+    padding: 28px 32px 32px;
+    border-radius: var(--radius);
+    background-color: white;
+}
+
+.about-list > div::after {
+    content: "";
+    position: absolute;
+    left: 40px;
+    top: 100%;
+    width: 30px;
+    height: 22px;
+    margin-top: -1px;
+    background-color: white;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.about-list h3 {
+    margin-bottom: 6px;
+}
+
+/* ---------- Skills: bubbles ---------- */
+#skills {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+}
+
+.shark {
+    width: 300px;
+}
+
+.skill-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 28px;
+}
+
+.skill-row h3 {
+    margin-bottom: 14px;
+}
+
+.skill-row ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-row li {
+    padding: 7px 18px;
+    border-radius: 99px;
+    background-color: white;
+    font-weight: 700;
 }
 
 /* ---------- Education ---------- */
+#education {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px 56px;
+}
+
+.fish {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 220px;
+}
+
+#education h2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
 .education-list {
-    max-width: 900px;
-    margin: 0 auto;
+    grid-column: 2;
+    display: grid;
+    gap: 28px;
 }
 
-.education-list .card {
-    margin-bottom: 30px;
+.education-date {
+    font-weight: 700;
 }
 
-.education-list h4 {
-    font-size: 20px;
-    margin: 0 0 15px;
-}
-
-.education-list p {
-    margin: 8px 0;
+.education-item h3 {
+    font-size: 1.5rem;
 }
 
 /* ---------- Projects ---------- */
-.projects .card {
-    width: 320px;
-    min-height: 350px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-}
-
-.projects .card p {
-    margin-bottom: 25px;
-}
-
-.project-technologies {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: auto;
-    margin-bottom: 25px;
-}
-
-.project-technologies span {
-    background-color: var(--navy);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 14px;
-}
-
-.projects .card a {
-    color: var(--sky);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 17px;
-}
-
-.projects .card a:hover {
+#projects h2 {
     color: white;
 }
 
-/* ---------- Contacts ---------- */
-.contacts .card {
-    display: flex;
-    flex-direction: column;
+.project-list {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
     align-items: center;
-    gap: 8px;
-    width: 260px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background-color: white;
+}
+
+.project-image img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.project-text {
+    padding: 20px 20px 24px 24px;
+}
+
+.project-text h3 {
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+}
+
+.project-text .project-technologies {
+    margin: 12px 0 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--water-4);
+}
+
+/* ---------- Contacts ---------- */
+#contacts {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 28px 24px;
+    padding-bottom: 56px;
+}
+
+.contact-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-links a {
+    display: block;
+    height: 100%;
+    padding: 18px 26px 20px;
+    border-radius: var(--radius);
+    background-color: white;
     text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.contact-links a:hover {
+    background-color: var(--mango);
 }
 
 .contact-label {
-    color: var(--sky);
-    font-size: 20px;
-    font-weight: bold;
+    display: block;
+    font-size: 1rem;
 }
 
 .contact-sub {
-    font-size: 14px;
-    color: var(--text-light);
+    font-size: 1.1875rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* The crab stands on top of the contact links */
+.crab {
+    width: 150px;
+    margin: 0 32px -30px 0;
 }
 
 /* ---------- Footer ---------- */
 footer {
-    color: white;
-    text-align: center;
-    padding: 10px 20px;
+    padding: 0 var(--side) 32px;
+    background-color: var(--sand);
+    font-size: 1rem;
 }
 
 /* ---------- Tablets ---------- */
-@media (max-width: 1024px) {
-    .section {
-        padding: 80px 40px;
+@media (max-width: 1080px) {
+    .sun {
+        right: -30px;
     }
 
-    .hero {
-        gap: 40px;
+    .cloud-right {
+        display: none;
+    }
+
+    .boat {
+        left: 34%;
+        bottom: 76px;
+        width: 140px;
+    }
+
+    .life-ring {
+        padding: clamp(28px, 4vw, 46px);
+    }
+
+    /* Small enough that every skill title fits on one line */
+    .skill-row h3 {
+        font-size: 1.125rem;
+    }
+
+    .contact-links {
+        grid-template-columns: 1fr;
+    }
+
+    .project {
+        grid-template-columns: 1fr;
     }
 }
 
-/* ---------- Phones ---------- */
-@media (max-width: 768px) {
-    html {
-        scroll-padding-top: 0;
+/* ---------- Small tablets and phones ---------- */
+@media (max-width: 800px) {
+    :root {
+        --nav-height: 68px;
     }
 
-    /* The stacked nav is tall, so let it scroll away on small screens */
-    .nav-bar {
+    /* The menu only collapses when script.js is running to open it */
+    .js .menu-button {
+        display: block;
+    }
+
+    .js .nav-links {
+        display: none;
+    }
+
+    .js .nav-links.open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - var(--nav-height));
+        overflow-y: auto;
+        margin: 0;
+        padding: 4px 12px 20px;
+        border-radius: 0 0 var(--radius) var(--radius);
+        background-color: var(--sky);
+        box-shadow: 0 6px 0 rgba(18, 53, 91, 0.15);
+    }
+
+    .js .nav-links a {
+        padding: 10px 16px;
+        font-size: 1.125rem;
+    }
+
+    /* Without JavaScript the links wrap under the name instead */
+    html:not(.js) .nav-bar {
         position: static;
-        flex-direction: column;
-        gap: 10px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-block: 16px;
     }
 
     .nav-links {
-        gap: 5px 15px;
         flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 6px 0;
-        font-size: 16px;
     }
 
     .hero {
-        flex-direction: column-reverse;
-        gap: 30px;
-        padding: 60px 20px;
-        text-align: center;
-        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-bottom: 72px;
     }
 
-    #profile {
-        width: 180px;
-        height: 180px;
+    .hero-text {
+        padding-bottom: 0;
+    }
+
+    .life-ring {
+        justify-self: center;
+        margin-bottom: 0;
+        width: min(84%, 380px);
+        padding: clamp(28px, 8vw, 38px);
+    }
+
+    .sun {
+        top: auto;
+        right: -40px;
+        bottom: 250px;
+        width: 130px;
+    }
+
+    .cloud,
+    .boat {
+        display: none;
     }
 
     .section {
-        padding: 60px 20px;
+        padding-block: 48px 84px;
     }
 
-    .card-list {
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
+    #skills {
+        grid-template-columns: auto 1fr;
     }
 
-    .card-list .card {
-        width: 100%;
-        max-width: 320px;
+    .skill-list {
+        grid-template-columns: 1fr;
     }
 
-    .projects .card {
-        min-height: 0;
+    .shark {
+        justify-self: end;
+        width: min(100%, 210px);
     }
 
-    .education-list .card {
-        padding: 20px;
+    #education {
+        grid-template-columns: 1fr;
+    }
+
+    .fish,
+    #education h2,
+    .education-list {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .fish {
+        order: 1;
+        justify-self: end;
+        width: 150px;
+    }
+
+    .project {
+        padding: 12px;
+    }
+
+    .project-text {
+        padding: 12px 12px 20px;
+    }
+
+    #contacts {
+        padding-bottom: 40px;
+    }
+
+    .crab {
+        width: 110px;
+        margin: 0 12px -30px 0;
     }
 }
 
-@media (max-width: 480px) {
-    .hero-text h1 {
-        font-size: 26px;
-    }
-
-    .hero-text h2 {
-        font-size: 18px;
-    }
-
-    .section-heading h2 {
-        font-size: 28px;
+/* ---------- Phones held sideways: a slimmer nav bar leaves more room ---------- */
+@media (max-height: 480px) {
+    :root {
+        --nav-height: 56px;
     }
 }
 
-/* ---------- Respect visitors who turn off animations ---------- */
+/* ---------- Motion: the boat and life ring bob on the water ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .life-ring,
+    .boat {
+        animation: bob 5s ease-in-out infinite alternate;
+    }
+
+    .boat {
+        animation-duration: 3.5s;
+    }
+
+    .sea {
+        animation: drift 9s linear infinite;
+    }
+
+    @keyframes bob {
+        from {
+            transform: translateY(-5px) rotate(-1.5deg);
+        }
+
+        to {
+            transform: translateY(6px) rotate(1.5deg);
+        }
+    }
+
+    @keyframes drift {
+        to {
+            transform: translateX(120px);
+        }
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
-    .card {
-        transition: none;
+    * {
+        transition: none !important;
     }
 }

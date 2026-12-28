@@ -5,177 +5,245 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrei Wahing | Aspiring Software Engineer</title>
     <meta name="description" content="Portfolio of Andrei Wahing, a Computer Science student at the University of the Philippines - Cebu and aspiring software engineer.">
+    <meta name="theme-color" content="#CDEBFF">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Andrei Wahing | Aspiring Software Engineer">
     <meta property="og:description" content="Computer Science student at the University of the Philippines - Cebu. See my skills, education, and projects.">
     <link rel="icon" type="image/png" href="images/favicon.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@500..800&display=swap">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <nav class="nav-bar">
-        <a href="#" class="logo">Andrei Wahing</a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contacts">Contacts</a></li>
-        </ul>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main>
+    <header class="nav-bar">
+        <a href="#" class="logo">Andrei Wahing</a>
+
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+        <nav aria-label="Main">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contacts">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
         <section class="hero">
             <div class="hero-text">
-                <h1>Kumusta, I am Andrei!</h1>
-                <h2>Aspiring Software Engineer | 3rd-Year CS Major</h2>
-                <p>I am currently studying at the University of the Philippines - Cebu</p>
+                <h1>Kumusta, <br>I am Andrei!</h1>
+                <p class="hero-role">Aspiring Software Engineer and 3rd-Year CS Major at the University of the Philippines - Cebu.</p>
+
+                <div class="hero-actions">
+                    <a class="button" href="#projects">View my projects</a>
+                    <a class="text-link" href="#contacts">Get in touch</a>
+                </div>
             </div>
 
-            <img src="images/Profile.jpg" alt="Picture of Andrei" id="profile" width="300" height="300">
+            <div class="life-ring">
+                <img class="hero-photo" src="images/Profile.jpg" alt="Andrei smiling in front of a turquoise sea with boats behind him" width="1300" height="1309">
+            </div>
+
+            <div class="sun" aria-hidden="true"></div>
+            <div class="cloud cloud-left" aria-hidden="true"></div>
+            <div class="cloud cloud-right" aria-hidden="true"></div>
+            <!-- Bangka (outrigger boat) -->
+            <svg class="boat" viewBox="0 0 240 190" aria-hidden="true">
+                <path fill="#FFC145" d="M114 10v94H42q22-58 72-94z"/>
+                <path fill="#FFFFFF" d="M126 30v74h54q-10-46-54-74z"/>
+                <path stroke="#12355B" stroke-width="6" stroke-linecap="round" d="M120 8v104"/>
+                <path fill="#FF7F6B" d="M14 110h212q-14 68-58 68H72q-44 0-58-68z"/>
+                <path fill="#FFFFFF" d="M14 110h212l-6 13H20z"/>
+                <g fill="#12355B"><circle cx="100" cy="133" r="4"/><circle cx="140" cy="133" r="4"/></g>
+                <path fill="none" stroke="#12355B" stroke-width="3.5" stroke-linecap="round" d="M113 135q7 8 14 0"/>
+            </svg>
+            <div class="sea" aria-hidden="true"></div>
         </section>
 
-        <section class="section section-light about" id="about">
-            <div class="section-heading">
-                <h2>About me</h2>
-                <p>A little about who I am</p>
-            </div>
+        <section class="section" id="about">
+            <h2>About me</h2>
 
-            <div class="card-list">
+            <div class="about-list">
                 <!-- TODO: write about your past, then remove these comment marks
-                <div class="card">
+                <div>
                     <h3>Past</h3>
                     <p>How did you get into programming?</p>
                 </div>
                 -->
 
-                <div class="card">
+                <div>
                     <h3>Present</h3>
                     <p>I'm a Computer Science student at UP Cebu. I built this website to learn front-end development.</p>
                 </div>
 
-                <div class="card">
+                <div>
                     <h3>Future</h3>
                     <p>I want to become a software engineer, and I plan to keep improving this website as I learn more.</p>
                 </div>
             </div>
         </section>
 
-        <section class="section section-dark skills" id="skills">
-            <div class="section-heading">
-                <h2>Skills</h2>
-            </div>
+        <section class="section" id="skills">
+            <h2>Skills</h2>
+            <!-- Whale shark -->
+            <svg class="shark" viewBox="0 0 420 200" aria-hidden="true">
+                <path fill="#1D5A94" d="M205 46q18-34 52-38-8 26 6 48z"/>
+                <path fill="#2A72B5" d="M16 102q8-58 116-60 128-2 214 48 22-34 58-48-10 38-10 62 2 28 14 56-40-10-64-38-92 42-214 40Q20 158 16 102z"/>
+                <path fill="#E8F7FF" d="M19 116q90 34 325 6-92 42-214 40Q32 160 19 116z"/>
+                <path fill="#1D5A94" d="M150 132q14 44 62 56 0-34-20-58z"/>
+                <g fill="#E8F7FF"><circle cx="120" cy="62" r="6"/><circle cx="152" cy="80" r="5"/><circle cx="182" cy="60" r="6"/><circle cx="212" cy="84" r="6"/><circle cx="244" cy="68" r="5"/><circle cx="272" cy="90" r="5"/><circle cx="304" cy="86" r="4"/><circle cx="178" cy="104" r="5"/><circle cx="244" cy="106" r="4"/></g>
+                <circle cx="76" cy="90" r="7" fill="#12355B"/><circle cx="74" cy="87" r="2.5" fill="#FFFFFF"/>
+                <ellipse cx="94" cy="108" rx="11" ry="7" fill="#FF9F91"/>
+                <path fill="none" stroke="#12355B" stroke-width="4" stroke-linecap="round" d="M30 110q18 16 40 10"/>
+            </svg>
 
-            <div class="card-list">
-                <div class="card">
+            <div class="skill-list">
+                <div class="skill-row">
                     <h3>Programming Languages</h3>
-                    <p>C, C++, C#, Python</p>
+                    <ul>
+                        <li>C</li>
+                        <li>C++</li>
+                        <li>C#</li>
+                        <li>Python</li>
+                    </ul>
                 </div>
 
-                <div class="card">
+                <div class="skill-row">
                     <h3>Web Development</h3>
-                    <p>HTML, CSS, JavaScript</p>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
                 </div>
 
-                <div class="card">
+                <div class="skill-row">
                     <h3>Tools</h3>
-                    <p>Git, GitHub, VS Code</p>
+                    <ul>
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>VS Code</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section class="section section-light education" id="education">
-            <div class="section-heading">
-                <h2>Education</h2>
-                <p>My academic background</p>
-            </div>
+        <section class="section" id="education">
+            <h2>Education</h2>
+            <!-- Graduate fish -->
+            <svg class="fish" viewBox="0 0 220 180" aria-hidden="true">
+                <path fill="#FF7F6B" d="M58 112Q30 70 10 76q8 34 0 72 24 4 48-36z"/>
+                <path fill="#FF7F6B" d="M104 150q-6 22-26 24 4-20 0-32z"/>
+                <ellipse cx="126" cy="112" rx="78" ry="50" fill="#FFC145"/>
+                <path fill="none" stroke="#FFFFFF" stroke-width="12" d="M100 74q-17 38 0 76"/>
+                <path fill="#FF7F6B" d="M120 118q-26-2-30 18 20 8 30-18z"/>
+                <circle cx="164" cy="104" r="7" fill="#12355B"/><circle cx="166" cy="101" r="2.5" fill="#FFFFFF"/>
+                <ellipse cx="156" cy="124" rx="10" ry="6" fill="#FF9F91"/>
+                <path fill="none" stroke="#12355B" stroke-width="4" stroke-linecap="round" d="M176 122q8 6 16 0"/>
+                <path fill="#12355B" d="M112 48v20q26 14 52 0V48z"/>
+                <path fill="#1D4A7D" d="M138 18l62 24-62 24-62-24z"/>
+                <path fill="none" stroke="#FF7F6B" stroke-width="4" stroke-linecap="round" d="M138 42l-48 8v24"/>
+                <circle cx="90" cy="78" r="6" fill="#FF7F6B"/>
+            </svg>
 
             <div class="education-list">
-                <div class="card">
-                    <h3>2022 - Present</h3>
-                    <h4>Bachelor of Science in Computer Science</h4>
+                <div class="education-item">
+                    <p class="education-date">2022 - Present</p>
+                    <h3>Bachelor of Science in Computer Science</h3>
                     <p>University of the Philippines - Cebu</p>
-                    <p>Currently pursuing a degree in Computer Science.</p>
                 </div>
 
                 <!-- TODO: fill in your senior high school, then remove these comment marks
-                <div class="card">
-                    <h3>Previous Education</h3>
-                    <h4>Senior High School</h4>
+                <div class="education-item">
+                    <p class="education-date">Years attended</p>
+                    <h3>Senior High School</h3>
                     <p>Your School Name</p>
-                    <p>Relevant subjects and achievements.</p>
                 </div>
                 -->
             </div>
         </section>
 
-        <section class="section section-dark projects" id="projects">
-            <div class="section-heading">
-                <h2>Projects</h2>
-                <p>Some of the things I've built and worked on.</p>
-            </div>
+        <section class="section" id="projects">
+            <h2>Projects</h2>
 
-            <div class="card-list">
-                <div class="card">
-                    <h3>Personal Portfolio Website</h3>
-                    <p>
-                        A personal website created to showcase my skills,
-                        education, projects, and experience.
-                    </p>
+            <div class="project-list">
+                <article class="project">
+                    <a class="project-image" href="https://github.com/AndreiWahing/Andrei-portfolio-website" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/portfolio-preview.jpg" alt="" width="1200" height="750" loading="lazy">
+                    </a>
 
-                    <div class="project-technologies">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>Git</span>
+                    <div class="project-text">
+                        <h3>Personal Portfolio Website</h3>
+                        <p>A personal website created to showcase my skills, education, projects, and experience.</p>
+                        <p class="project-technologies">HTML, CSS, JavaScript, Git</p>
+                        <a class="button" href="https://github.com/AndreiWahing/Andrei-portfolio-website" target="_blank" rel="noopener">View code on GitHub</a>
                     </div>
+                </article>
 
-                    <a href="https://github.com/AndreiWahing/Andrei-portfolio-website" target="_blank" rel="noopener">View Project</a>
-                </div>
+                <!-- TODO: copy this block for each real project, then remove these comment marks
+                <article class="project">
+                    <a class="project-image" href="https://github.com/AndreiWahing/your-repo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/your-screenshot.jpg" alt="" width="1200" height="750" loading="lazy">
+                    </a>
 
-                <!-- TODO: copy this card for each real project, then remove these comment marks
-                <div class="card">
-                    <h3>Project Name</h3>
-                    <p>
-                        What the project does and what I learned
-                        while creating it.
-                    </p>
-
-                    <div class="project-technologies">
-                        <span>C++</span>
-                        <span>Git</span>
+                    <div class="project-text">
+                        <h3>Project Name</h3>
+                        <p>What the project does and what I learned while creating it.</p>
+                        <p class="project-technologies">C++, Git</p>
+                        <a class="button" href="https://github.com/AndreiWahing/your-repo" target="_blank" rel="noopener">View code on GitHub</a>
                     </div>
-
-                    <a href="https://github.com/AndreiWahing/your-repo" target="_blank" rel="noopener">View Project</a>
-                </div>
+                </article>
                 -->
             </div>
         </section>
 
-        <section class="section section-light contacts" id="contacts">
-            <div class="section-heading">
-                <h2>Contacts</h2>
-                <p>Let's build something!</p>
-            </div>
+        <section class="section contacts" id="contacts">
+            <h2>Let's build something!</h2>
 
-            <div class="card-list">
-                <a class="card" href="https://github.com/AndreiWahing" target="_blank" rel="noopener">
-                    <span class="contact-label">GitHub</span>
-                    <span class="contact-sub">@AndreiWahing</span>
-                </a>
-                <a class="card" href="https://www.linkedin.com/in/andrei-brent-wahing/" target="_blank" rel="noopener">
-                    <span class="contact-label">LinkedIn</span>
-                    <span class="contact-sub">andrei-brent-wahing</span>
-                </a>
-                <a class="card" href="mailto:atwahing@up.edu.ph">
-                    <span class="contact-label">Email</span>
-                    <span class="contact-sub">atwahing@up.edu.ph</span>
-                </a>
-            </div>
+            <ul class="contact-links">
+                <li>
+                    <a href="mailto:atwahing@up.edu.ph">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-sub">atwahing@up.edu.ph</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/AndreiWahing" target="_blank" rel="noopener">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-sub">@AndreiWahing</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/andrei-brent-wahing/" target="_blank" rel="noopener">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-sub">andrei-brent-wahing</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- Crab -->
+            <svg class="crab" viewBox="0 0 220 150" aria-hidden="true">
+                <g fill="none" stroke="#E0604D" stroke-width="9" stroke-linecap="round"><path d="M62 112l-26 10-6 16M74 122l-18 20M158 112l26 10 6 16M146 122l18 20M60 90Q34 84 32 62M160 90q26-6 28-28"/></g>
+                <path fill="#FF7F6B" d="M32 66Q4 56 14 24q8 4 14 18 4-16 18-20 14 34-14 44zM188 66q28-10 18-42-8 4-14 18-4-16-18-20-14 34 14 44z"/>
+                <path stroke="#E0604D" stroke-width="7" d="M92 64V44M128 64V44"/>
+                <ellipse cx="110" cy="96" rx="58" ry="38" fill="#FF7F6B"/>
+                <circle cx="92" cy="38" r="12" fill="#FFFFFF"/><circle cx="128" cy="38" r="12" fill="#FFFFFF"/>
+                <circle cx="94" cy="39" r="6" fill="#12355B"/><circle cx="126" cy="39" r="6" fill="#12355B"/>
+                <ellipse cx="78" cy="98" rx="10" ry="6" fill="#FFB9AE"/><ellipse cx="142" cy="98" rx="10" ry="6" fill="#FFB9AE"/>
+                <path fill="none" stroke="#12355B" stroke-width="4" stroke-linecap="round" d="M98 98q12 14 24 0"/>
+            </svg>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 Andrei Wahing. Made with HTML and CSS only</p>
+        <p>© 2026 Andrei Wahing. Made with HTML, CSS, and JavaScript.</p>
     </footer>
 </body>
 </html>
